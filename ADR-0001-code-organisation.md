@@ -109,4 +109,4 @@ option. Format: [MADR 4.0.0](https://adr.github.io/madr/).
 
 ---
 
-_This page is generated from [docs/adr/0001-code-organisation.md](https://github.com/JoyoMDEV/session-tui/blob/main/docs/adr/0001-code-organisation.md) at main. Edit it there: the next release overwrites changes made in the wiki._
+_This page is generated from [docs/adr/0001-code-organisation.md](https://github.com/JoyoMDEV/session-tui/blob/v0.2.0/docs/adr/0001-code-organisation.md) at v0.2.0. Edit it there: the next release overwrites changes made in the wiki._

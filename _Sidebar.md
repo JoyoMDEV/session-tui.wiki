@@ -4,6 +4,7 @@
 
 **[How-to guides](Home#how-to-guides)**
 
+* [Make a release](How-to-release)
 * [Publish the documentation to the wiki](How-to-publish-the-wiki)
 
 **[Reference](Home#reference)**

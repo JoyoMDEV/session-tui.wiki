@@ -1,6 +1,6 @@
 # Architecture
 
-How `sessions` is put together and why. For the commands, see the [README](https://github.com/JoyoMDEV/session-tui/blob/main/README.md). For
+How `sessions` is put together and why. For the commands, see the [README](https://github.com/JoyoMDEV/session-tui/blob/v0.2.0/README.md). For
 the rules behind the layout and when to change them, see
 [ADR 0001](ADR-0001-code-organisation).
 
@@ -13,8 +13,9 @@ the terminal browser.
 There are three ways in, and they share the same data:
 
 * **The hook** runs at every Claude Code session start and registers the session.
-* **The commands** (`title`, `tag`, `ticket`, `note`, `list`, `log`, `resume`, `prune`, `rm`, `import`,
-  `migrate-tickets`) are called by the agent, by you, or from scripts.
+* **The commands** (`title`, `tag`, `ticket`, `note`, `list`, `log`, `resume`, `start`, `archive`,
+  `unarchive`, `prune`, `rm`, `import`, `migrate-tickets`) are called by the agent, by you, or from
+  scripts.
 * **The browser** lists, searches and edits the same sessions and resumes one.
 
 All of them read and write `sessions.json`. Claude Code's transcripts are only ever read.
@@ -27,12 +28,15 @@ All of them read and write `sessions.json`. Claude Code's transcripts are only e
 | `transcript` | Reading Claude Code's transcripts: import, generated title, branch, pull request, preview text | Write transcripts, or fail on a record it doesn't understand |
 | `tags`, `tickets` | The rules for topic tags and ticket keys: spelling, editing, search syntax, migration | Touch the file themselves |
 | `query` | Choosing sessions (the filters, the search box's matching) and the JSON view scripts read | Print or change anything |
-| `launch` | Replacing the process with `claude --resume`, for the browser and `resume` | Decide which session to resume |
+| `output` | Standard output that ends quietly on a closed pipe | Print anything itself |
+| `launch` | Replacing the process with `claude`, to resume a session or start one, for the browser and the commands | Decide which session to resume |
+| `preset` | The tickets and title handed from `start` to the hook of the new session in `$SESSIONS_PRESET` | Read or write the sessions file |
+| `paths` | Directories a person types: `~` and `$HOME`, and a check that the directory exists | Change the file system |
 | `hook` | The answer to `SessionStart` | Print anything but one JSON object on stdout |
 | `commands/` | One small command each, working on parsed arguments | Parse the command line |
 | `cli` | The clap definition of all commands | Decide what a command does |
 | `setup`, `doctor` | `setup` merges the hook into Claude Code's `settings.json`; `doctor` checks the install | Touch a `settings.json` that isn't valid JSON (`setup`), or change anything (`doctor`) |
-| `tui/` | The browser: `app` (state and edits), `input` (keys and mouse), `draw` (rendering) | Change state while drawing, except the page size that paging needs |
+| `tui/` | The browser: `app` (state and edits, including the new session dialog), `input` (keys and mouse), `draw` (rendering) | Change state while drawing, except the page size that paging needs |
 
 Dependencies only point one way: `commands`, `hook` and `tui` use `store`, `transcript`, `tags`
 and `tickets`, and none of those four uses `commands`, `hook`, `tui` or `cli`.
@@ -72,8 +76,9 @@ into ratatui's `TestBackend` and look at the text. Resuming replaces the process
   temporary directory and checks output, exit status and files. It is the safety net for
   refactoring, because it does not know how the code is organised.
 * `tests/readme.rs` fails if a command is missing from the README, `tests/docs.rs` fails on a
-  broken link between documentation pages or a page the index does not list, and `tests/plugin.rs`
-  keeps the plugin manifests and the hook in step with the crate.
+  broken link between documentation pages or a page the index does not list, `tests/plugin.rs`
+  keeps the plugin manifests and the hook in step with the crate, `tests/hooks.rs` runs the checks
+  behind the optional git hooks, and `tests/wiki.rs` runs the script that builds the wiki pages.
 
 ## What is likely to change
 
@@ -83,4 +88,4 @@ ADR 0001 lists what would justify splitting them into more modules or crates.
 
 ---
 
-_This page is generated from [docs/explanation/architecture.md](https://github.com/JoyoMDEV/session-tui/blob/main/docs/explanation/architecture.md) at main. Edit it there: the next release overwrites changes made in the wiki._
+_This page is generated from [docs/explanation/architecture.md](https://github.com/JoyoMDEV/session-tui/blob/v0.2.0/docs/explanation/architecture.md) at v0.2.0. Edit it there: the next release overwrites changes made in the wiki._

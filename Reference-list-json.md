@@ -65,4 +65,4 @@ the generated title can become `null` for sessions where they used to be set.
 
 ---
 
-_This page is generated from [docs/reference/list-json.md](https://github.com/JoyoMDEV/session-tui/blob/main/docs/reference/list-json.md) at main. Edit it there: the next release overwrites changes made in the wiki._
+_This page is generated from [docs/reference/list-json.md](https://github.com/JoyoMDEV/session-tui/blob/v0.2.0/docs/reference/list-json.md) at v0.2.0. Edit it there: the next release overwrites changes made in the wiki._
